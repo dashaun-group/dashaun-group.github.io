@@ -7,10 +7,12 @@ colors:
   spring-green: "#6db33f"
   green-deep: "#14361f"
   green-soft: "#a7d98a"
-  claim-amber: "#e0a63a"
+  claim-amber: "#e0b04f"
+  panel: "#0f1a24"
+  line: "#243244"
   text: "#d1d5db"
   muted: "#9ca3af"
-  heading: "#f9fafb"
+  white: "#f9fafb"
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
