@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DaShaun Group Insurance | A Spring Boot platform upgraded live</title>
+  <meta name="description" content="DaShaun Group Insurance is a fictional insurer running on eight Spring Boot microservices (Java 8, Spring Boot 2.7, Spring Cloud). It is the live demo platform for Spring Application Advisor upgrades by DaShaun Carter.">
+  <link rel="canonical" href="https://dashaun-group.github.io/">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="author" content="DaShaun Carter">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DaShaun Group Insurance">
+  <meta property="og:title" content="DaShaun Group Insurance: a Spring Boot platform upgraded live">
+  <meta property="og:description" content="A fictional insurer on eight Spring Boot microservices, upgraded from Java 8 and Spring Boot 2.7 with Spring Application Advisor.">
+  <meta property="og:url" content="https://dashaun-group.github.io/">
+  <meta property="og:image" content="https://dashaun-group.github.io/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DaShaun Group Insurance shield logo with a service mesh inside, on a dark green and navy background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@dashaun">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "DaShaun Group Insurance",
+    "url": "https://dashaun-group.github.io/",
+    "description": "A fictional insurer and the Spring Boot microservices demo platform behind it, used for live Spring Application Advisor upgrades.",
+    "author": { "@type": "Person", "name": "DaShaun Carter", "url": "https://dashaun.com", "jobTitle": "Spring Developer Advocate" },
+    "sameAs": ["https://github.com/dashaun-group"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --ink: #0b1220;
+      --forest: #132a1c;
+      --panel: #0f1a24;
+      --line: #243244;
+      --green: #6db33f;
+      --green-deep: #14361f;
+      --green-soft: #a7d98a;
+      --text: #d1d5db;
+      --muted: #9ca3af;
+      --white: #f9fafb;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --gutter: clamp(20px, 4vw, 56px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      font: 17px/1.6 var(--sans);
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0 / 40px 40px,
+        linear-gradient(160deg, var(--ink) 0%, #0d1a1d 45%, var(--forest) 100%);
+      background-color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--green); color: var(--ink); }
+    a { color: var(--green-soft); text-underline-offset: 3px; }
+    a:hover { color: var(--white); }
+    :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
+    .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 18, 32, .86);
+      backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .bar { display: flex; align-items: center; gap: 28px; height: 72px; }
+    .brand { display: flex; align-items: center; gap: 12px; color: var(--white); text-decoration: none; font-weight: 700; letter-spacing: -0.01em; }
+    .brand svg { width: 34px; height: 34px; flex: none; }
+    .brand small { display: block; font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: .02em; }
+    nav { display: flex; gap: 24px; margin-left: auto; align-items: center; }
+    nav a { color: var(--text); text-decoration: none; font-size: 15px; }
+    nav a:hover { color: var(--white); }
+    .status-btn {
+      display: none; align-items: center; gap: 10px;
+      padding: 9px 16px; border-radius: 999px;
+      background: var(--green-deep); color: #ecfdf5; border: 1px solid var(--green);
+      font-weight: 600; font-size: 14px; text-decoration: none;
+      transition: background .2s var(--ease);
+    }
+    .status-btn:hover { background: #1b4a2a; color: #fff; }
+    .status-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    body.live .status-btn { display: inline-flex; }
+
+    /* Hero + map */
+    .hero { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 4vw, 64px); align-items: center; padding-top: clamp(40px, 7vh, 88px); padding-bottom: clamp(48px, 8vh, 96px); }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; color: var(--white); margin: 0 0 20px; text-wrap: balance; }
+    h1 em { font-style: normal; color: var(--green); }
+    .lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 34ch; margin: 0 0 28px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 32px; }
+    .btn {
+      font: 600 16px/1 var(--sans); cursor: pointer; text-decoration: none;
+      padding: 15px 24px; border-radius: 12px; border: 1px solid transparent;
+      transition: transform .25s var(--ease), background .2s var(--ease), border-color .2s;
+    }
+    .btn-primary { background: var(--green); color: var(--ink); }
+    .btn-primary:hover { background: #82c957; color: var(--ink); transform: translateY(-1px); }
+    .btn-quiet { background: transparent; color: var(--white); border-color: var(--line); }
+    .btn-quiet:hover { border-color: var(--green); color: var(--white); }
+
+    .panel {
+      background: rgba(15, 26, 36, .9);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      min-height: 248px;
+    }
+    .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .panel h2 { margin: 0; font-size: 1.35rem; color: var(--white); letter-spacing: -0.015em; }
+    .panel .svc { font: 13px var(--mono); color: var(--green-soft); }
+    .panel p { margin: 0 0 14px; }
+    .facts { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0 0 16px; font: 14px/1.5 var(--mono); }
+    .facts dt { color: var(--muted); }
+    .facts dd { margin: 0; color: var(--white); font-variant-numeric: tabular-nums; }
+    .panel-links { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; }
+    .panel-links .live-only { display: none; }
+    body.live .panel-links .live-only { display: inline; }
+    .panel-body { transition: opacity .25s var(--ease), transform .35s var(--ease); }
+    .panel-body.swap { opacity: 0; transform: translateY(6px); }
+
+    .map { position: relative; min-width: 0; }
+    .map svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .spoke { stroke: rgba(109,179,63,.35); stroke-width: 2; }
+    .ready .spoke.reg { animation: none; stroke-dasharray: .015 .02; stroke-dashoffset: 0; }
+    .spoke.reg {  stroke: rgba(156,163,175,.45); }
+    .path { stroke: var(--green); stroke-width: 4; stroke-linecap: round; fill: none; opacity: 0; }
+    .path.on { opacity: 1; stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw .6s var(--ease) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .node { cursor: pointer; outline: none; }
+    .node .ring { fill: var(--ink); stroke: var(--green); stroke-width: 3; transition: fill .25s var(--ease), r .25s var(--ease); }
+    .node:hover .ring, .node:focus-visible .ring { fill: var(--green-deep); }
+    .node.on .ring { fill: var(--green); }
+    .node .glyph { stroke: var(--green); stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; transition: stroke .25s; }
+    .node.on .glyph, .hub .glyph { stroke: var(--ink); }
+    .hub .glyph { stroke-width: 2.6; }
+    .node .name { font: 600 15px var(--sans); fill: var(--white); text-anchor: middle; }
+    .node .id { font: 12px var(--mono); fill: var(--muted); text-anchor: middle; }
+    .node:focus-visible .focus { stroke: var(--green); stroke-width: 2; fill: none; stroke-dasharray: 3 4; }
+    .node .focus { fill: none; }
+    .hub .core { fill: var(--green); transition: transform .3s var(--ease); }
+    .hub .halo { fill: none; stroke: var(--green); stroke-width: 2; opacity: 0; }
+    body.live .hub .halo { animation: halo 2.8s var(--ease) infinite; }
+    @keyframes halo { 0% { opacity: .7; r: 46; } 100% { opacity: 0; r: 84; } }
+    .hub .name { font-size: 16px; }
+    .live-tag { font: 600 11px var(--mono); letter-spacing: .08em; fill: var(--green); text-anchor: middle; opacity: 0; transition: opacity .4s; }
+    body.live .live-tag { opacity: 1; }
+    .intro .spoke, .intro .node-in { opacity: 0; }
+    .ready .spoke { opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .6s var(--ease) forwards; animation-delay: calc(var(--i) * 40ms); }
+    .ready .node-in { animation: rise .5s var(--ease) both; animation-delay: calc(80ms + var(--i) * 40ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    /* Sections */
+    section.band { padding: clamp(64px, 10vh, 120px) 0; border-top: 1px solid rgba(255,255,255,.06); }
+    h2.title { font-size: clamp(2rem, 3.6vw, 3rem); line-height: 1.08; letter-spacing: -0.025em; color: var(--white); margin: 0 0 16px; text-wrap: balance; }
+    .intro-text { max-width: 60ch; margin: 0 0 48px; font-size: 1.08rem; }
+
+    /* Journey */
+    .journey { list-style: none; margin: 0; padding: 0; position: relative; }
+    .journey::before { content: ""; position: absolute; left: 170px; top: 10px; bottom: 10px; width: 2px; background: linear-gradient(var(--green), rgba(109,179,63,.15)); }
+    .journey li { display: grid; grid-template-columns: 170px 1fr; gap: 0 40px; padding: 0 0 40px; position: relative; }
+    .journey li::after { content: ""; position: absolute; left: 164px; top: 8px; width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 3px solid var(--green); }
+    .journey .when { font: 14px/1.5 var(--mono); color: var(--muted); padding-top: 2px; text-align: right; padding-right: 32px; }
+    .journey h3 { margin: 0 0 6px; color: var(--white); font-size: 1.25rem; letter-spacing: -0.01em; }
+    .journey p { margin: 0 0 10px; max-width: 62ch; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { font: 13px var(--mono); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); background: rgba(15,26,36,.7); }
+    .chip.svc-link { border-color: rgba(109,179,63,.5); color: var(--green-soft); text-decoration: none; cursor: pointer; }
+    .chip.svc-link:hover { background: var(--green-deep); color: #fff; }
+    .journey li.claim::after { border-color: #e0b04f; }
+
+    /* Platform */
+    .platform { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .upgrade { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin: 8px 0 28px; }
+    .pill { font: 15px var(--mono); padding: 12px 18px; border-radius: 10px; border: 1px solid #374151; background: #1f2937; color: #e5e7eb; }
+    .pill.to { background: var(--green-deep); border-color: var(--green); color: #ecfdf5; }
+    .upgrade svg { width: 40px; height: 16px; flex: none; transform: rotate(90deg); margin: 8px 0 8px 18px; }
+    .repos { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .repos th { text-align: left; font: 600 12px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
+    .repos td { padding: 13px 12px 13px 0; border-bottom: 1px solid rgba(255,255,255,.06); vertical-align: baseline; }
+    .repos td:first-child a { font-family: var(--mono); font-size: 14px; color: var(--white); text-decoration: none; }
+    .repos td:first-child a:hover { color: var(--green-soft); text-decoration: underline; }
+    .repos td:last-child { color: var(--muted); font: 13px var(--mono); white-space: nowrap; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .cta-row .btn { padding: 14px 20px; }
+
+    footer { border-top: 1px solid rgba(255,255,255,.06); padding: 48px 0 64px; font-size: 14px; color: var(--muted); }
+    .foot { display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: start; }
+    .foot svg { width: 44px; height: 44px; }
+    .foot p { margin: 0 0 8px; max-width: 80ch; }
+    .foot strong { color: var(--text); }
+
+    @media (max-width: 920px) {
+      .hero, .platform { grid-template-columns: 1fr; }
+      .hero .map { order: 2; max-width: 560px; margin: 0 auto; width: 100%; }
+      .hero .copy { display: contents; }
+      .hero .copy > .lead-block { order: 1; }
+      .hero .panel { order: 3; }
+      nav a.section-link { display: none; }
+    }
+    @media (max-width: 640px) {
+      body { font-size: 16px; }
+      .bar { height: 64px; gap: 12px; }
+      .brand small { display: none; }
+      .journey::before { left: 7px; }
+      .journey li { grid-template-columns: 1fr; padding-left: 36px; }
+      .journey li::after { left: 1px; }
+      .journey .when { text-align: left; padding: 0 0 4px; }
+      .repos td:last-child, .repos th:last-child { display: none; }
+      .node .name { font-size: 26px; }
+      .node .id { display: none; }
+      .pill { font-size: 13px; }
+      .status-btn { padding: 8px 12px; font-size: 13px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+      .intro .spoke, .intro .node-in { opacity: 1; }
+      .spoke { stroke-dasharray: none !important; }
+      .path.on { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="DaShaun Group Insurance, home">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg>
+        <span>DaShaun Group<small>Insurance</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a class="section-link" href="#map">Coverage map</a>
+        <a class="section-link" href="#journey">Dana's year</a>
+        <a class="section-link" href="#platform">The platform</a>
+        <a class="section-link" href="https://github.com/dashaun-group">GitHub</a>
+        <a class="status-btn" id="status-btn" href="https://api-gateway.dashaun.group/" target="_blank" rel="noopener">
+          <span class="dot" aria-hidden="true"></span>System Status
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 512 512">
+      <path d="M256 36 L436 100 V244 C436 362 356 438 256 478 C156 438 76 362 76 244 V100 Z" fill="#0b1220" stroke="#6db33f" stroke-width="26" stroke-linejoin="round"/>
+      <g stroke="#6db33f" stroke-width="14" stroke-linecap="round"><line x1="256" y1="246" x2="256" y2="138"/><line x1="256" y1="246" x2="349" y2="192"/><line x1="256" y1="246" x2="349" y2="300"/><line x1="256" y1="246" x2="256" y2="354"/><line x1="256" y1="246" x2="163" y2="300"/><line x1="256" y1="246" x2="163" y2="192"/></g>
+      <g fill="#0b1220" stroke="#6db33f" stroke-width="14"><circle cx="256" cy="138" r="23"/><circle cx="349" cy="192" r="23"/><circle cx="349" cy="300" r="23"/><circle cx="256" cy="354" r="23"/><circle cx="163" cy="300" r="23"/><circle cx="163" cy="192" r="23"/></g>
+      <circle cx="256" cy="246" r="46" fill="#6db33f"/>
+    </symbol>
+  </svg>
+
+  <main id="top">
+    <div class="wrap hero" id="map">
+      <div class="copy">
+        <div class="lead-block">
+          <h1>Coverage that <em>keeps current.</em></h1>
+          <p class="lede">DaShaun Group Insurance covers drivers with a platform of six Spring Boot services. Pick one on the map to see the part it plays in a policy.</p>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" data-select="quote-service">See Dana's quote</button>
+            <a class="btn btn-quiet" href="https://github.com/dashaun-group">Explore the code</a>
+          </div>
+        </div>
+
+        <div class="panel" aria-live="polite">
+          <div class="panel-body" id="panel-body"></div>
+        </div>
+      </div>
+
+      <div class="map">
+        <svg id="mesh" class="intro" viewBox="0 0 640 650" role="group" aria-label="Service map. Use Tab or the arrow keys to pick a service.">
+          <g id="spokes"></g>
+          <path id="path" class="path" d=""/>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+    </div>
+
+    <section class="band" id="journey" aria-labelledby="journey-title">
+      <div class="wrap">
+        <h2 class="title" id="journey-title">A year with DaShaun Group</h2>
+        <p class="intro-text">Dana Rivera has been a member since 2016. She is fictional, but this is her 2026 exactly as the services return it. Every record below links to the service that owns it.</p>
+        <ol class="journey">
+          <li>
+            <div class="when">Mar 14, 2016</div>
+            <div>
+              <h3>Dana becomes a member</h3>
+              <p>Her profile lives in the member service: preferred tier, San Antonio, Texas.</p>
+              <div class="chips"><span class="chip">C-1001</span><span class="chip">PREFERRED</span><a class="chip svc-link" href="#map" data-select="customer-service">customer-service</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">Before coverage</div>
+            <div>
+              <h3>She asks what auto coverage costs</h3>
+              <p>The quote comes back approved: the AUTO-PLUS product at $184.50 a month.</p>
+              <div class="chips"><span class="chip">Q-2026-0117</span><span class="chip">$184.50/mo</span><span class="chip">APPROVED</span><a class="chip svc-link" href="#map" data-select="quote-service">quote-service</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">Before coverage</div>
+            <div>
+              <h3>Underwriting accepts the risk</h3>
+              <p>Three rules run (driving history, claims frequency, and credit tier) for a risk score of 0.18.</p>
+              <div class="chips"><span class="chip">risk 0.18</span><span class="chip">3 rules</span><span class="chip">ACCEPT</span><a class="chip svc-link" href="#map" data-select="underwriting-service">underwriting-service</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">Jan 1, 2026</div>
+            <div>
+              <h3>Her policy starts</h3>
+              <p>Policy PL-40012 is active for the whole calendar year and points back to the quote that created it.</p>
+              <div class="chips"><span class="chip">PL-40012</span><span class="chip">2026-01-01 to 2026-12-31</span><a class="chip svc-link" href="#map" data-select="policy-service">policy-service</a></div>
+            </div>
+          </li>
+          <li>
+            <div class="when">Aug to Oct 2026</div>
+            <div>
+              <h3>Premiums are paid on autopay</h3>
+              <p>Three payments of $184.50, all paid. The next one is due November 1.</p>
+              <div class="chips"><span class="chip">3 × PAID</span><span class="chip">autopay on</span><a class="chip svc-link" href="#map" data-select="payment-service">payment-service</a></div>
+            </div>
+          </li>
+          <li class="claim">
+            <div class="when">Sep 28, 2026</div>
+            <div>
+              <h3>She files a claim</h3>
+              <p>Adjuster A-77 is reviewing it with an estimate of $2,140.00.</p>
+              <div class="chips"><span class="chip">CL-90021</span><span class="chip">IN_REVIEW</span><span class="chip">$2,140.00</span><a class="chip svc-link" href="#map" data-select="claims-service">claims-service</a></div>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" id="platform" aria-labelledby="platform-title">
+      <div class="wrap platform">
+        <div>
+          <h2 class="title" id="platform-title">Built on a stack that gets upgraded live</h2>
+          <p>The insurer is fictional. The platform is real: eight Spring Boot applications that start every demo on a stack most enterprises still run somewhere.</p>
+          <div class="upgrade" aria-label="Upgrade path">
+            <span class="pill">Java 8 · Boot 2.7.0 · Cloud 2021.0.3</span>
+            <svg viewBox="0 0 56 16" aria-hidden="true"><path d="M2 8 H46" stroke="#6db33f" stroke-width="3" stroke-linecap="round"/><path d="M42 2 L54 8 L42 14 Z" fill="#6db33f"/></svg>
+            <span class="pill to">Current Java · Current Spring</span>
+          </div>
+          <p>On stage, <a href="https://enterprise.spring.io/spring-application-advisor">Spring Application Advisor</a> plans the upgrade and applies it as pull requests. Each service is pushed again, and the gateway dashboard shows the new Spring Boot and Java versions within seconds.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/dashaun-group">Browse the repositories</a>
+            <a class="btn btn-quiet" href="https://dashaun.com">Talks and workshops</a>
+          </div>
+        </div>
+        <div>
+          <table class="repos">
+            <thead><tr><th scope="col">Repository</th><th scope="col">Role</th><th scope="col">Route</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://github.com/dashaun-group/api-gateway">api-gateway</a></td><td>Front door and live version dashboard</td><td>public</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/eureka-server">eureka-server</a></td><td>Service registry</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/customer-service">customer-service</a></td><td>Members and profiles</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/quote-service">quote-service</a></td><td>Quotes</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/underwriting-service">underwriting-service</a></td><td>Risk assessment and rules</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/policy-service">policy-service</a></td><td>Policy administration</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/payment-service">payment-service</a></td><td>Premium billing and payments</td><td>internal</td></tr>
+              <tr><td><a href="https://github.com/dashaun-group/claims-service">claims-service</a></td><td>Claims intake and tracking</td><td>internal</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg>
+      <div>
+        <p><strong>DaShaun Group Insurance is fictional.</strong> It does not sell insurance. The people, policies, and amounts on this page are sample data returned by a demo platform.</p>
+        <p>Built and maintained by <a href="https://dashaun.com">DaShaun Carter</a>, Spring Developer Advocate at Broadcom. Source on <a href="https://github.com/dashaun-group">GitHub</a>.</p>
+        <p>Spring, Spring Boot, and Spring Cloud are trademarks of Broadcom Inc. and/or its subsidiaries.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    const GATEWAY = 'https://api-gateway.dashaun.group';
+    const REPO = 'https://github.com/dashaun-group/';
+    const C = { x: 320, y: 270 };
+    const R = 200;
+
+    // Every fact below is what the services return. Order is the member's story, clockwise from the top.
+    const services = [
+      { id: 'customer-service', name: 'Members', angle: -90, glyph: 'person',
+        title: 'Who Dana is', text: 'Member since 2016, preferred tier. Every other service refers to her by this ID.',
+        facts: [['id', 'C-1001'], ['name', 'Dana Rivera'], ['tier', 'PREFERRED'], ['city', 'San Antonio, TX']],
+        call: '/api/customers/C-1001' },
+      { id: 'quote-service', name: 'Quotes', angle: -30, glyph: 'tag',
+        title: 'What coverage costs', text: 'A price and a decision, with the underwriting tier that set it.',
+        facts: [['quote', 'Q-2026-0117'], ['product', 'AUTO-PLUS'], ['premium', '$184.50 / month'], ['status', 'APPROVED']],
+        call: '/api/quotes/Q-2026-0117' },
+      { id: 'underwriting-service', name: 'Underwriting', angle: 30, glyph: 'scale',
+        title: 'Whether the risk is acceptable', text: 'Driving history, claims frequency, and credit tier, scored and decided.',
+        facts: [['customer', 'C-1001'], ['risk score', '0.18'], ['rules run', '3'], ['decision', 'ACCEPT']],
+        call: '/api/underwriting/risk/C-1001' },
+      { id: 'policy-service', name: 'Policies', angle: 90, glyph: 'doc',
+        title: 'The policy of record', text: 'Active coverage for 2026, issued from the approved quote.',
+        facts: [['policy', 'PL-40012'], ['status', 'ACTIVE'], ['term', '2026-01-01 to 2026-12-31'], ['from quote', 'Q-2026-0117']],
+        call: '/api/policies/PL-40012' },
+      { id: 'payment-service', name: 'Payments', angle: 150, glyph: 'card',
+        title: 'What is owed and paid', text: 'Monthly premiums on autopay, three months paid so far.',
+        facts: [['next', '$184.50 due 2026-11-01'], ['autopay', 'on'], ['history', '3 × PAID'], ['policy', 'PL-40012']],
+        call: '/api/payments/next' },
+      { id: 'claims-service', name: 'Claims', angle: 210, glyph: 'flag',
+        title: 'Where a claim lives', text: 'Opened in September and under review by an adjuster.',
+        facts: [['claim', 'CL-90021'], ['status', 'IN_REVIEW'], ['adjuster', 'A-77'], ['estimate', '$2,140.00']],
+        call: '/api/claims/CL-90021' }
+    ];
+    const gateway = { id: 'api-gateway', name: 'Gateway', glyph: 'hub',
+      title: 'The front door', text: 'Every request enters here. The gateway finds each service through the registry and routes it by name, so nothing is wired to a hostname.',
+      facts: [['routes', '/api/** to 6 services'], ['discovery', 'eureka-server'], ['runs on', 'Cloud Foundry']] };
+    const registry = { id: 'eureka-server', name: 'Registry', glyph: 'list', x: 456, y: 572,
+      title: 'Where services sign in', text: 'Each service registers on startup. Push a new version and the registry picks up the fresh instance.',
+      facts: [['clients', 'gateway + 6 services'], ['route', 'internal only']] };
+
+    const glyphs = {
+      person: 'M0 -6 a4 4 0 1 0 0.01 0 M-8 9 c1-6 15-6 16 0',
+      tag: 'M-8 -2 L-2 -8 H8 V2 L2 8 Z M3 -3 h0.01',
+      scale: 'M0 -9 V8 M-9 8 H9 M-9 -5 H9 M-9 -5 L-12 2 H-6 Z M9 -5 L6 2 H12 Z',
+      doc: 'M-6 -9 H3 L7 -5 V9 H-6 Z M-3 -2 H4 M-3 2 H4 M-3 6 H2',
+      card: 'M-10 -6 H10 V7 H-10 Z M-10 -2 H10 M-6 3 H-1',
+      flag: 'M-6 9 V-9 M-6 -8 H7 L4 -3 L7 2 H-6',
+      list: 'M-7 -6 H7 M-7 0 H7 M-7 6 H7',
+      hub: 'M0 -15 L12 -10 V-1 C12 7 7 12 0 15 C-7 12 -12 7 -12 -1 V-10 Z M-5 0 L-1 4 L6 -4'
+    };
+    const NS = 'http://www.w3.org/2000/svg';
+    const el = (tag, attrs = {}, parent) => {
+      const n = document.createElementNS(NS, tag);
+      for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+      if (parent) parent.appendChild(n);
+      return n;
+    };
+    const svg = document.getElementById('mesh');
+    const spokes = document.getElementById('spokes');
+    const nodes = document.getElementById('nodes');
+    const path = document.getElementById('path');
+    const panel = document.getElementById('panel-body');
+    let live = false;
+    let current = null;
+
+    services.forEach((s, i) => {
+      const a = s.angle * Math.PI / 180;
+      s.x = Math.round(C.x + R * Math.cos(a));
+      s.y = Math.round(C.y + R * Math.sin(a));
+      el('line', { class: 'spoke', x1: C.x, y1: C.y, x2: s.x, y2: s.y, pathLength: 1, style: `--i:${i}` }, spokes);
+    });
+    el('line', { class: 'spoke reg', x1: C.x, y1: C.y, x2: registry.x, y2: registry.y, pathLength: 1, style: '--i:6' }, spokes);
+
+    function drawNode(s, i, { r = 30, hub = false } = {}) {
+      const g = el('g', { class: 'node' + (hub ? ' hub' : ''), tabindex: 0, role: 'button',
+        'aria-label': `${s.name}: ${s.id}`, 'data-id': s.id, transform: `translate(${s.x} ${s.y})` }, nodes);
+      const inner = el('g', { class: 'node-in', style: `--i:${i}` }, g);
+      el('circle', { class: 'focus', r: r + 8 }, inner);
+      if (hub) {
+        el('circle', { class: 'halo', r: 46 }, inner);
+        el('circle', { class: 'ring', r }, inner);
+        el('circle', { class: 'core', r: r - 12 }, inner);
+      } else {
+        el('circle', { class: 'ring', r }, inner);
+      }
+      el('path', { class: 'glyph', d: glyphs[s.glyph], transform: hub ? 'scale(1.15)' : '' }, inner);
+      const below = s.y >= C.y - 10 || hub;
+      const ty = hub ? r + 28 : (below ? r + 24 : -r - 30);
+      el('text', { class: 'name', y: ty }, inner).textContent = s.name;
+      el('text', { class: 'id', y: ty + 18 }, inner).textContent = s.id;
+      if (hub) el('text', { class: 'live-tag', y: -r - 16 }, inner).textContent = 'LIVE';
+      g.addEventListener('click', () => select(s.id, true));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(s.id, true); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const order = [gateway, ...services, registry].map((n) => n.id);
+          const step = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+          const next = order[(order.indexOf(s.id) + step + order.length) % order.length];
+          select(next, true);
+          nodes.querySelector(`[data-id="${next}"]`).focus();
+        }
+      });
+    }
+    gateway.x = C.x; gateway.y = C.y;
+    services.forEach((s, i) => drawNode(s, i + 1));
+    drawNode(registry, 7, { r: 24 });
+    drawNode(gateway, 0, { r: 44, hub: true });
+
+    const all = [gateway, registry, ...services];
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    function render(s) {
+      const facts = s.facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+      const callLink = s.call
+        ? `<a class="live-only" href="${GATEWAY}${s.call}" target="_blank" rel="noopener">Call it live: GET ${esc(s.call)}</a>`
+        : (s.id === 'api-gateway' ? `<a class="live-only" href="${GATEWAY}/" target="_blank" rel="noopener">Open the live dashboard</a>` : '');
+      panel.innerHTML = `
+        <div class="panel-head"><h2>${esc(s.title)}</h2><span class="svc">${esc(s.id)}</span></div>
+        <p>${esc(s.text)}</p>
+        <dl class="facts">${facts}</dl>
+        <div class="panel-links"><a href="${REPO}${s.id}">Read the code</a>${callLink}</div>`;
+    }
+
+    function select(id, animate) {
+      const s = all.find((n) => n.id === id);
+      if (!s || current === id) return;
+      current = id;
+      nodes.querySelectorAll('.node').forEach((n) => {
+        const on = n.dataset.id === id;
+        n.classList.toggle('on', on);
+        n.setAttribute('aria-pressed', on);
+      });
+      if (id === 'api-gateway') {
+        path.classList.remove('on');
+      } else {
+        path.setAttribute('d', `M${C.x} ${C.y} L${s.x} ${s.y}`);
+        const len = Math.hypot(s.x - C.x, s.y - C.y);
+        path.style.setProperty('--len', len);
+        path.classList.remove('on'); void path.getBoundingClientRect(); path.classList.add('on');
+      }
+      if (animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        panel.classList.add('swap');
+        setTimeout(() => { render(s); panel.classList.remove('swap'); }, 140);
+      } else {
+        render(s);
+      }
+    }
+
+    document.querySelectorAll('[data-select]').forEach((b) => b.addEventListener('click', () => select(b.dataset.select, true)));
+    select('api-gateway', false);
+    requestAnimationFrame(() => { svg.classList.remove('intro'); svg.classList.add('ready'); });
+
+    // System Status appears only when the gateway answers this origin with {"status":"UP"}.
+    async function checkStatus() {
+      const ctl = new AbortController();
+      const timer = setTimeout(() => ctl.abort(), 5000);
+      let up = false;
+      try {
+        const res = await fetch(`${GATEWAY}/actuator/health`, { mode: 'cors', cache: 'no-store', credentials: 'omit', signal: ctl.signal });
+        up = res.ok && (await res.json()).status === 'UP';
+      } catch (e) {
+        up = false;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (up !== live) {
+        live = up;
+        document.body.classList.toggle('live', up);
+      }
+    }
+    checkStatus();
+    setInterval(() => { if (!document.hidden) checkStatus(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) checkStatus(); });
+  })();
+  </script>
+</body>
+</html>

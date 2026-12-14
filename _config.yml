@@ -1,0 +1,8 @@
+# GitHub Pages serves the static site as is; keep working files out of the build.
+exclude:
+  - README.md
+  - PRODUCT.md
+  - DESIGN.md
+  - .impeccable
+  - assets/avatar.svg
+  - assets/avatar-1024.png

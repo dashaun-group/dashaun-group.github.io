@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Source for og-image.png: rsvg-convert -w 1200 og-image.svg -o og-image.png -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset="1" stop-color="#132a1c"/></linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.05"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <g transform="translate(820 115) scale(0.78)">
+    <path d="M256 36 L436 100 V244 C436 362 356 438 256 478 C156 438 76 362 76 244 V100 Z" fill="#0b1220" stroke="#6db33f" stroke-width="22" stroke-linejoin="round"/>
+    <g stroke="#6db33f" stroke-width="12" stroke-linecap="round"><line x1="256" y1="246" x2="256" y2="138"/><line x1="256" y1="246" x2="349" y2="192"/><line x1="256" y1="246" x2="349" y2="300"/><line x1="256" y1="246" x2="256" y2="354"/><line x1="256" y1="246" x2="163" y2="300"/><line x1="256" y1="246" x2="163" y2="192"/></g>
+    <g fill="#0b1220" stroke="#6db33f" stroke-width="12"><circle cx="256" cy="138" r="22"/><circle cx="349" cy="192" r="22"/><circle cx="349" cy="300" r="22"/><circle cx="256" cy="354" r="22"/><circle cx="163" cy="300" r="22"/><circle cx="163" cy="192" r="22"/></g>
+    <circle cx="256" cy="246" r="44" fill="#6db33f"/>
+  </g>
+  <g font-family="Helvetica, Arial, sans-serif">
+    <text x="80" y="200" fill="#f9fafb" font-size="68" font-weight="700" letter-spacing="-1.5">DaShaun Group</text>
+    <text x="80" y="272" fill="#6db33f" font-size="68" font-weight="700" letter-spacing="-1.5">Insurance</text>
+    <text x="80" y="340" fill="#d1d5db" font-size="28">A fictional insurer on eight Spring Boot</text>
+    <text x="80" y="378" fill="#d1d5db" font-size="28">microservices, upgraded live.</text>
+    <rect x="80" y="438" width="530" height="56" rx="10" fill="#1f2937" stroke="#374151"/>
+    <text x="104" y="474" fill="#e5e7eb" font-size="22" font-family="Menlo, monospace">Java 8 · Boot 2.7.0 · Cloud 2021.0.3</text>
+    <text x="80" y="566" fill="#9ca3af" font-size="22">dashaun-group.github.io</text>
+  </g>
+</svg>

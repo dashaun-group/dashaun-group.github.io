@@ -1,0 +1,59 @@
+{
+  "title": "Pick a layout for the DaShaun Group Insurance landing page",
+  "question": "Same branding as your org profile in every option. This choice is the page's structure.",
+  "options": [
+    {
+      "id": "quote-tape",
+      "kind": "assigned",
+      "kicker": "THE ROLL",
+      "label": "The quote that keeps going",
+      "thesis": "Opens on one real quote slip that unrolls down the page into the policy, payments, and claim.",
+      "palette": ["#0b1220", "#132a1c", "#6db33f", "#e5e7eb"],
+      "materials": ["printed quote slip", "service-mesh linework"],
+      "viewport": "A tall quote slip for Q-2026-0117 at $184.50/mo with a Get covered action, the mesh motif behind it.",
+      "risk": "Can read as one long document if the sections below do not change pace.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav + status", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "headline + action", "x": 0, "y": 1, "w": 6, "h": 4},
+        {"label": "quote slip Q-2026-0117", "x": 7, "y": 1, "w": 4, "h": 6, "accent": true},
+        {"label": "underwriting stub", "x": 7, "y": 7, "w": 4, "h": 1},
+        {"label": "policy stub", "x": 7, "y": 8, "w": 4, "h": 1},
+        {"label": "platform strip", "x": 0, "y": 6, "w": 6, "h": 3}
+      ]}
+    },
+    {
+      "id": "mesh-map",
+      "kind": "dealt",
+      "label": "The living map",
+      "thesis": "The banner's node motif grows into a map of the six services; tap one to see what it does for a member.",
+      "palette": ["#0b1220", "#132a1c", "#6db33f", "#e5e7eb"],
+      "materials": ["service-mesh nodes", "faint grid"],
+      "viewport": "A large node map centered on the gateway, headline and Get covered action on the left, the gateway node lights up when the system is live.",
+      "risk": "Visitors who only want the insurer story have to read a diagram first.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav + status", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "headline + action", "x": 0, "y": 2, "w": 5, "h": 4},
+        {"label": "service node map", "x": 5, "y": 1, "w": 7, "h": 7, "accent": true},
+        {"label": "selected service detail", "x": 0, "y": 7, "w": 5, "h": 2}
+      ]}
+    },
+    {
+      "id": "version-board",
+      "kind": "dealt",
+      "label": "The version board",
+      "thesis": "An insurer page wrapped around a board of the eight apps and the versions they run, like the gateway dashboard.",
+      "palette": ["#0b1220", "#132a1c", "#6db33f", "#e5e7eb"],
+      "materials": ["monospace version pills", "status board rows"],
+      "viewport": "Headline and Get covered action above a board listing every service with Java 8 and Boot 2.7.0, ready to flip to the new versions.",
+      "risk": "Leads with engineering, so the insurance story feels secondary.",
+      "wireframe": {"cols": 12, "rows": 10, "regions": [
+        {"label": "nav + status", "x": 0, "y": 0, "w": 12, "h": 1},
+        {"label": "headline + action", "x": 0, "y": 1, "w": 12, "h": 3},
+        {"label": "service version board", "x": 1, "y": 4, "w": 10, "h": 5, "accent": true}
+      ]}
+    }
+  ],
+  "reroll": true,
+  "buildPath": {"value": "code"},
+  "steer": true
+}
