@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Static HTML/CSS with a small inline script, no build step, hosted on GitHub Pages at https://dashaun-group.github.io (user decision, 2026-12-14). Never served from dashaun.com.
+Static HTML/CSS with a small inline script, no build step, hosted on GitHub Pages at https://dashaun.group (custom domain added 2026-12-14; first published at https://dashaun-group.github.io). Never served from dashaun.com.
 
 ## Users
 

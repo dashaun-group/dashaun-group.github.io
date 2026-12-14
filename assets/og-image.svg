@@ -19,6 +19,6 @@
     <text x="80" y="378" fill="#d1d5db" font-size="28">microservices, upgraded live.</text>
     <rect x="80" y="438" width="530" height="56" rx="10" fill="#1f2937" stroke="#374151"/>
     <text x="104" y="474" fill="#e5e7eb" font-size="22" font-family="Menlo, monospace">Java 8 · Boot 2.7.0 · Cloud 2021.0.3</text>
-    <text x="80" y="566" fill="#9ca3af" font-size="22">dashaun-group.github.io</text>
+    <text x="80" y="566" fill="#9ca3af" font-size="22">dashaun.group</text>
   </g>
 </svg>
