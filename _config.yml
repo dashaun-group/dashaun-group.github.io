@@ -1,4 +1,6 @@
 # GitHub Pages serves the static site as is; keep working files out of the build.
+include:
+  - llms.txt
 exclude:
   - README.md
   - PRODUCT.md

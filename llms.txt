@@ -1,0 +1,21 @@
+# DaShaun Group Insurance
+
+> DaShaun Group Insurance is a fictional auto insurer. It is the public face of a real demo platform: eight Spring Boot applications in the dashaun-group GitHub organization that DaShaun Carter, Spring Developer Advocate at Broadcom, upgrades live on stage with Spring Application Advisor. It does not sell insurance, and every person, policy, and amount on the site is sample data.
+
+## The platform
+
+- Eight Spring Boot applications on Cloud Foundry: api-gateway (Spring Cloud Gateway and live version dashboard), eureka-server (service registry), and six domain services: customer-service, quote-service, underwriting-service, policy-service, payment-service, claims-service.
+- Every demo starts from Java 8, Spring Boot 2.7.0, and Spring Cloud 2021.0.3.
+- Spring Application Advisor plans the upgrade and applies it to each repository as a pull request. Each service is pushed again, and the gateway dashboard shows the new Spring Boot and Java versions.
+- Sample member: customer C-1001 Dana Rivera; quote Q-2026-0117 (AUTO-PLUS, $184.50/month, APPROVED); policy PL-40012 active for 2026; claim CL-90021 in review with a $2,140.00 estimate.
+
+## Links
+
+- [Landing page](https://dashaun.group/): the coverage map, the sample member's year, and the platform.
+- [Source code](https://github.com/dashaun-group): the eight public repositories.
+- [MuleSoft to Spring Boot with OpenRewrite, and When to Stop](https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/): OpenRewrite recipes that migrate a Mule 4 HTTP application to Spring Boot 4, and where the automation should stop.
+- [DaShaun Carter](https://dashaun.com): talks, workshops, and writing.
+
+## Notes
+
+- Spring, Spring Boot, and Spring Cloud are trademarks of Broadcom Inc. and/or its subsidiaries.

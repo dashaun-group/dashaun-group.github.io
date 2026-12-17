@@ -4,35 +4,114 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DaShaun Group Insurance | A Spring Boot platform upgraded live</title>
-  <meta name="description" content="DaShaun Group Insurance is a fictional insurer running on eight Spring Boot microservices (Java 8, Spring Boot 2.7, Spring Cloud). It is the live demo platform for Spring Application Advisor upgrades by DaShaun Carter.">
+  <meta name="description" content="A fictional insurer on eight Spring Boot microservices (Java 8, Spring Boot 2.7, Spring Cloud) that DaShaun Carter upgrades live with Spring Application Advisor.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="canonical" href="https://dashaun.group/">
   <meta name="theme-color" content="#0b1220">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="author" content="DaShaun Carter">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="author" href="https://dashaun.com">
+  <link rel="me" href="https://github.com/dashaun">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for language models">
 
   <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="DaShaun Group Insurance">
   <meta property="og:title" content="DaShaun Group Insurance: a Spring Boot platform upgraded live">
   <meta property="og:description" content="A fictional insurer on eight Spring Boot microservices, upgraded from Java 8 and Spring Boot 2.7 with Spring Application Advisor.">
   <meta property="og:url" content="https://dashaun.group/">
   <meta property="og:image" content="https://dashaun.group/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="DaShaun Group Insurance shield logo with a service mesh inside, on a dark green and navy background">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@dashaun">
+  <meta name="twitter:title" content="DaShaun Group Insurance: a Spring Boot platform upgraded live">
+  <meta name="twitter:description" content="A fictional insurer on eight Spring Boot microservices, upgraded from Java 8 and Spring Boot 2.7 with Spring Application Advisor.">
+  <meta name="twitter:image" content="https://dashaun.group/assets/og-image.png">
+  <meta name="twitter:image:alt" content="DaShaun Group Insurance shield logo with a service mesh inside, on a dark green and navy background">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "DaShaun Group Insurance",
-    "url": "https://dashaun.group/",
-    "description": "A fictional insurer and the Spring Boot microservices demo platform behind it, used for live Spring Application Advisor upgrades.",
-    "author": { "@type": "Person", "name": "DaShaun Carter", "url": "https://dashaun.com", "jobTitle": "Spring Developer Advocate" },
-    "sameAs": ["https://github.com/dashaun-group"]
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://dashaun.com/#person",
+        "name": "DaShaun Carter",
+        "url": "https://dashaun.com",
+        "jobTitle": "Spring Developer Advocate",
+        "worksFor": { "@type": "Organization", "name": "Broadcom" },
+        "sameAs": ["https://github.com/dashaun"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://dashaun.group/#website",
+        "name": "DaShaun Group Insurance",
+        "url": "https://dashaun.group/",
+        "inLanguage": "en",
+        "description": "A fictional insurer and the Spring Boot microservices demo platform behind it, used for live Spring Application Advisor upgrades.",
+        "author": { "@id": "https://dashaun.com/#person" },
+        "publisher": { "@id": "https://dashaun.com/#person" },
+        "sameAs": ["https://github.com/dashaun-group"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://dashaun.group/#webpage",
+        "url": "https://dashaun.group/",
+        "name": "DaShaun Group Insurance | A Spring Boot platform upgraded live",
+        "isPartOf": { "@id": "https://dashaun.group/#website" },
+        "about": [
+          { "@type": "Thing", "name": "Spring Boot" },
+          { "@type": "Thing", "name": "Spring Application Advisor" },
+          { "@type": "Thing", "name": "Microservices" }
+        ],
+        "primaryImageOfPage": { "@type": "ImageObject", "url": "https://dashaun.group/assets/og-image.png", "width": 1200, "height": 630 },
+        "dateModified": "2026-12-17",
+        "relatedLink": ["https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/"],
+        "mainEntity": { "@id": "https://dashaun.group/#repos" }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://dashaun.group/#repos",
+        "name": "The eight Spring Boot applications of the demo platform",
+        "numberOfItems": 8,
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "item": { "@type": "SoftwareSourceCode", "name": "api-gateway", "description": "Front door and live version dashboard", "codeRepository": "https://github.com/dashaun-group/api-gateway", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 2, "item": { "@type": "SoftwareSourceCode", "name": "eureka-server", "description": "Service registry", "codeRepository": "https://github.com/dashaun-group/eureka-server", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 3, "item": { "@type": "SoftwareSourceCode", "name": "customer-service", "description": "Members and profiles", "codeRepository": "https://github.com/dashaun-group/customer-service", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 4, "item": { "@type": "SoftwareSourceCode", "name": "quote-service", "description": "Quotes", "codeRepository": "https://github.com/dashaun-group/quote-service", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 5, "item": { "@type": "SoftwareSourceCode", "name": "underwriting-service", "description": "Risk assessment and rules", "codeRepository": "https://github.com/dashaun-group/underwriting-service", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 6, "item": { "@type": "SoftwareSourceCode", "name": "policy-service", "description": "Policy administration", "codeRepository": "https://github.com/dashaun-group/policy-service", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 7, "item": { "@type": "SoftwareSourceCode", "name": "payment-service", "description": "Premium billing and payments", "codeRepository": "https://github.com/dashaun-group/payment-service", "programmingLanguage": "Java" } },
+          { "@type": "ListItem", "position": 8, "item": { "@type": "SoftwareSourceCode", "name": "claims-service", "description": "Claims intake and tracking", "codeRepository": "https://github.com/dashaun-group/claims-service", "programmingLanguage": "Java" } }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://dashaun.group/#faq",
+        "isPartOf": { "@id": "https://dashaun.group/#webpage" },
+        "mainEntity": [
+          { "@type": "Question", "name": "What is DaShaun Group Insurance?",
+            "acceptedAnswer": { "@type": "Answer", "text": "DaShaun Group Insurance is a fictional auto insurer. It is the story on top of a real demo platform of eight Spring Boot applications that DaShaun Carter, Spring Developer Advocate at Broadcom, upgrades live on stage with Spring Application Advisor." } },
+          { "@type": "Question", "name": "Is DaShaun Group Insurance a real insurance company?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. It does not sell insurance and the site collects no personal data. The member, quote, policy, payment, and claim shown on the page are sample data returned by the demo services." } },
+          { "@type": "Question", "name": "What does the demo platform run on?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Eight Spring Boot applications on Cloud Foundry: a Spring Cloud Gateway, a Eureka service registry, and six domain services for members, quotes, underwriting, policies, payments, and claims. Every demo starts from Java 8, Spring Boot 2.7.0, and Spring Cloud 2021.0.3." } },
+          { "@type": "Question", "name": "How is the platform upgraded?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Spring Application Advisor plans the upgrade and applies it to each repository as a pull request. Each service is pushed again, and the gateway dashboard shows the new Spring Boot and Java versions within seconds." } },
+          { "@type": "Question", "name": "Where is the source code?",
+            "acceptedAnswer": { "@type": "Answer", "text": "All eight repositories are public in the dashaun-group organization on GitHub: https://github.com/dashaun-group" } },
+          { "@type": "Question", "name": "Can the same approach move a MuleSoft application to Spring Boot?",
+            "acceptedAnswer": { "@type": "Answer", "text": "DaShaun Carter covers that in \"MuleSoft to Spring Boot with OpenRewrite, and When to Stop\": a set of OpenRewrite recipes that migrate a Mule 4 HTTP application to Spring Boot 4 with the Spring Integration Java DSL, run with the Maven plugin or across many repositories with Spring Application Advisor. https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/" } }
+        ]
+      }
+    ]
   }
   </script>
 
@@ -54,7 +133,7 @@
       --gutter: clamp(20px, 4vw, 56px);
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; scrollbar-color: var(--line) var(--ink); }
     body {
       margin: 0;
       font: 17px/1.6 var(--sans);
@@ -69,6 +148,8 @@
     ::selection { background: var(--green); color: var(--ink); }
     a { color: var(--green-soft); text-underline-offset: 3px; }
     a:hover { color: var(--white); }
+    .skip { position: absolute; left: 12px; top: -48px; z-index: 20; padding: 10px 16px; border-radius: 10px; background: var(--green); color: var(--ink); font-weight: 600; text-decoration: none; }
+    .skip:focus { top: 12px; color: var(--ink); }
     :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
     .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
     .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -198,6 +279,18 @@
     .repos td:last-child { color: var(--muted); font: 13px var(--mono); white-space: nowrap; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
     .cta-row .btn { padding: 14px 20px; }
+    .reading { margin: 36px 0 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.06); max-width: 52ch; }
+    .reading a { display: block; margin-top: 6px; color: var(--white); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; text-decoration-color: rgba(109,179,63,.6); text-decoration-thickness: 2px; }
+    .reading a:hover { color: var(--green-soft); text-decoration-color: var(--green); }
+    .reading .meta { display: block; margin-top: 6px; font: 13px var(--mono); color: var(--muted); }
+
+    /* Questions */
+    .faq-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+    .faq { margin: 0; }
+    .faq dt { color: var(--white); font-size: 1.15rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; margin: 0 0 8px; }
+    .faq dd { margin: 0 0 36px; max-width: 62ch; }
+    .faq dd:last-child { margin-bottom: 0; }
+    .faq .mono { font-size: .88em; color: var(--white); }
 
     footer { border-top: 1px solid rgba(255,255,255,.06); padding: 48px 0 64px; font-size: 14px; color: var(--muted); }
     .foot { display: grid; grid-template-columns: auto 1fr; gap: 20px 28px; align-items: start; }
@@ -206,7 +299,7 @@
     .foot strong { color: var(--text); }
 
     @media (max-width: 920px) {
-      .hero, .platform { grid-template-columns: 1fr; }
+      .hero, .platform, .faq-grid { grid-template-columns: 1fr; }
       .hero .map { order: 2; max-width: 560px; margin: 0 auto; width: 100%; }
       .hero .copy { display: contents; }
       .hero .copy > .lead-block { order: 1; }
@@ -237,9 +330,10 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top" aria-label="DaShaun Group Insurance, home">
+      <a class="brand" href="/" aria-label="DaShaun Group Insurance, home">
         <svg viewBox="0 0 512 512" aria-hidden="true"><use href="#mark"/></svg>
         <span>DaShaun Group<small>Insurance</small></span>
       </a>
@@ -264,7 +358,7 @@
     </symbol>
   </svg>
 
-  <main id="top">
+  <main id="main">
     <div class="wrap hero" id="map">
       <div class="copy">
         <div class="lead-block">
@@ -277,7 +371,12 @@
         </div>
 
         <div class="panel" aria-live="polite">
-          <div class="panel-body" id="panel-body"></div>
+          <div class="panel-body" id="panel-body">
+            <div class="panel-head"><h2>The front door</h2><span class="svc">api-gateway</span></div>
+            <p>Every request enters here. The gateway finds each service through the registry and routes it by name, so nothing is wired to a hostname.</p>
+            <dl class="facts"><dt>routes</dt><dd>/api/** to 6 services</dd><dt>discovery</dt><dd>eureka-server</dd><dt>runs on</dt><dd>Cloud Foundry</dd></dl>
+            <div class="panel-links"><a href="https://github.com/dashaun-group/api-gateway">Read the code</a><a class="live-only" href="https://api-gateway.dashaun.group/" target="_blank" rel="noopener">Open the live dashboard</a></div>
+          </div>
         </div>
       </div>
 
@@ -296,7 +395,7 @@
         <p class="intro-text">Dana Rivera has been a member since 2016. She is fictional, but this is her 2026 exactly as the services return it. Every record below links to the service that owns it.</p>
         <ol class="journey">
           <li>
-            <div class="when">Mar 14, 2016</div>
+            <div class="when"><time datetime="2016-03-14">Mar 14, 2016</time></div>
             <div>
               <h3>Dana becomes a member</h3>
               <p>Her profile lives in the member service: preferred tier, San Antonio, Texas.</p>
@@ -320,7 +419,7 @@
             </div>
           </li>
           <li>
-            <div class="when">Jan 1, 2026</div>
+            <div class="when"><time datetime="2026-01-01">Jan 1, 2026</time></div>
             <div>
               <h3>Her policy starts</h3>
               <p>Policy PL-40012 is active for the whole calendar year and points back to the quote that created it.</p>
@@ -336,7 +435,7 @@
             </div>
           </li>
           <li class="claim">
-            <div class="when">Sep 28, 2026</div>
+            <div class="when"><time datetime="2026-09-28">Sep 28, 2026</time></div>
             <div>
               <h3>She files a claim</h3>
               <p>Adjuster A-77 is reviewing it with an estimate of $2,140.00.</p>
@@ -362,6 +461,10 @@
             <a class="btn btn-primary" href="https://github.com/dashaun-group">Browse the repositories</a>
             <a class="btn btn-quiet" href="https://dashaun.com">Talks and workshops</a>
           </div>
+          <p class="reading">Moving off MuleSoft instead of off an old Spring Boot? DaShaun wrote up the OpenRewrite recipes for that migration, and where the automation should stop.
+            <a href="https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/">MuleSoft to Spring Boot with OpenRewrite, and When to Stop</a>
+            <span class="meta">dashaun.com · <time datetime="2026-12-17">Dec 17, 2026</time> · 10 min read</span>
+          </p>
         </div>
         <div>
           <table class="repos">
@@ -378,6 +481,29 @@
             </tbody>
           </table>
         </div>
+      </div>
+    </section>
+
+    <section class="band" id="questions" aria-labelledby="questions-title">
+      <div class="wrap faq-grid">
+        <div>
+          <h2 class="title" id="questions-title">Questions about the platform</h2>
+          <p>Short answers for anyone who arrived from a slide, a QR code, or a search.</p>
+        </div>
+        <dl class="faq">
+          <dt>What is DaShaun Group Insurance?</dt>
+          <dd>A fictional auto insurer. It is the story on top of a real demo platform of eight Spring Boot applications that <a href="https://dashaun.com">DaShaun Carter</a>, Spring Developer Advocate at Broadcom, upgrades live on stage with Spring Application Advisor.</dd>
+          <dt>Is it a real insurance company?</dt>
+          <dd>No. It does not sell insurance and this site collects no personal data. The member, quote, policy, payment, and claim on this page are sample data returned by the demo services.</dd>
+          <dt>What does the demo platform run on?</dt>
+          <dd>Eight Spring Boot applications on Cloud Foundry: a Spring Cloud Gateway, a Eureka service registry, and six domain services for members, quotes, underwriting, policies, payments, and claims. Every demo starts from <span class="mono">Java 8</span>, <span class="mono">Spring Boot 2.7.0</span>, and <span class="mono">Spring Cloud 2021.0.3</span>.</dd>
+          <dt>How is the platform upgraded?</dt>
+          <dd>Spring Application Advisor plans the upgrade and applies it to each repository as a pull request. Each service is pushed again, and the gateway dashboard shows the new Spring Boot and Java versions within seconds.</dd>
+          <dt>Where is the source code?</dt>
+          <dd>All eight repositories are public in the <a href="https://github.com/dashaun-group">dashaun-group organization on GitHub</a>.</dd>
+          <dt>Can the same approach move a MuleSoft application to Spring Boot?</dt>
+          <dd>DaShaun covers that in <a href="https://dashaun.com/posts/mulesoft-to-spring-boot-openrewrite/">MuleSoft to Spring Boot with OpenRewrite, and When to Stop</a>: a set of OpenRewrite recipes that migrate a Mule 4 HTTP application to Spring Boot 4 with the Spring Integration Java DSL, run with the Maven plugin or across many repositories with Spring Application Advisor.</dd>
+        </dl>
       </div>
     </section>
   </main>
